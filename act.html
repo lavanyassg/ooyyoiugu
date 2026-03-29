@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: antiquewhite;
+            text-align: center;
+        }
+
+        .box {
+            background-color: rgb(80, 80, 80);
+            width: 260px;
+            margin: 50px auto;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        button {
+            background-color: green;
+            color: aliceblue;
+            border: none;
+            width: 60px;
+            height: 30px;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+
+        <h1>
+            <b> To do list and do listr </b>
+        </h1>
+
+        <form id="myForm">
+            <input type="text" id="myInput" placeholder="enter task">
+            <button>add</button>
+
+
+            <ul id="myItem"></ul>
+        </form>
+
+        <script>
+
+            var myForm = document.getElementById("myForm");
+            var myInput = document.getElementById("myInput");
+            var myItem = document.getElementById("myItem");
+
+            myForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                if (myInput.value.trim() !== "") {
+                    createItem(myInput.value);
+                }
+            });
+
+            function createItem(inputItems) {
+                var li = document.createElement("li");
+                li.textContent = inputItems + "";
+
+                var deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+
+                deleteBtn.addEventListener("click", function () {
+                    li.remove();
+                });
+
+                li.appendChild(deleteBtn);
+                myItem.appendChild(li);
+
+                myInput.value = "";
+                myInput.focus();
+            }
+        </script>
+    </div>
+</body>
+
+</html>
